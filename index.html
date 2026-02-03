@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Luna Foto&Film | Düğün Fotoğrafçısı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#f9f3d9;color:#333}
+
+header{
+  position:fixed;top:0;width:100%;background:#000000;color:white;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 40px;z-index:1000;font-size: larger;
+}
+nav a{color:rgb(255, 255, 255);margin-left:20px;text-decoration:none}
+.lang button{margin-left:10px;padding:5px 10px;cursor:pointer}
+
+.hero{height:100vh;position:relative;overflow:hidden}
+.hero-bg{
+  position:absolute;top:0;left:0;width:100%;height:120%;
+  background-image:url('https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1600&q=80');
+  background-size:cover;background-position:center;
+  transform:translateY(0);
+  will-change:transform;
+}
+.hero-content{
+  position:relative;z-index:2;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  text-align:center;color:white;max-width:650px
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:rgba(0,0,0,0.45);z-index:1
+}
+.hero-content h1{font-size:48px}
+
+
+section{padding:100px 40px;text-align:center}
+.section-desc{margin:15px 0 40px;color:#666}
+
+.service-box{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.card{
+  background:white;width:280px;padding:25px;border-radius:10px;
+  box-shadow:0 10px 20px rgba(0,0,0,.1)
+}
+
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px
+}
+.gallery-grid img{width:100%;border-radius:10px}
+
+.contact form{max-width:400px;margin:auto}
+.contact input,.contact textarea{
+  width:100%;padding:10px;margin-bottom:15px
+}
+.contact button{
+  width:100%;padding:12px;background:#111;color:white;border:none;cursor:pointer
+}
+
+footer{background:#111;color:white;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Luna Foto&Film
+    <a href="#" style="color:rgb(255, 255, 255);font-size:x-large;margin-left:10px;">&#128247;</a>
+  </div>
+  <nav>
+    <a href="#hero" id="navHome"></a>
+    <a href="#services" id="navServices"></a>
+    <a href="#gallery" id="navGallery"></a>
+    <a href="#contact" id="navContact"></a>
+  </nav>
+  <div class="lang">
+    <button onclick="setLang('tr')">TR</button>
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('de')">DE</button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <h1 id="heroTitle"></h1>
+    <p id="heroDesc"></p>
+    <button id="heroBtn"></button>
+  </div>
+</section>
+
+<section id="services">
+  <h2 id="servicesTitle"></h2>
+  <p class="section-desc" id="servicesDesc"></p>
+  <div class="service-box">
+    <div class="card">
+      <h3 id="service1Title"></h3>
+      <p id="service1Desc"></p>
+    </div>
+    <div class="card">
+      <h3 id="service2Title"></h3>
+      <p id="service2Desc"></p>
+    </div>
+    <div class="card">
+      <h3 id="service3Title"></h3>
+      <p id="service3Desc"></p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2 id="galleryTitle"></h2>
+  <p class="section-desc" id="galleryDesc"></p>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80">
+    <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=800&q=80">
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 id="contactTitle"></h2>
+  <p class="section-desc" id="contactDesc"></p>
+  <form onsubmit="event.preventDefault();alert(text.success)">
+    <input type="text" id="name" placeholder="">
+    <input type="email" id="email" placeholder="">
+    <input type="message" id="message" placeholder=""></textarea>
+    <button type="submit" id="sendBtn"></button>
+  </form>
+</section>
+
+<footer id="footerText"></footer>
+
+<script>
+const text={
+tr:{
+navHome:"Ana Sayfa",navServices:"Hizmetler",navGallery:"Galeri",navContact:"İletişim",
+heroTitle:"En Özel Gününüz, Zamansız Kareler",
+heroDesc:"Düğününüzü sanat ve duyguyla ölümsüzleştiriyoruz.",
+servicesTitle:"Hizmetlerimiz",
+servicesDesc:"Hayatınızın en özel anları için profesyonel çözümler.",
+service1Title:"Düğün Fotoğrafçılığı",
+service1Desc:"Doğal ve hikâye odaklı düğün çekimleri.",
+service2Title:"Düğün Filmi",
+service2Desc:"Sinematik ve duygusal düğün filmleri.",
+service3Title:"Save the Date",
+service3Desc:"Düğün öncesi konsept çekimler.",
+galleryTitle:"Galeri",
+galleryDesc:"Gerçek düğünlerden seçilmiş kareler.",
+contactTitle:"İletişim",
+contactDesc:"Tarihinizi ayırtmak için bizimle iletişime geçin.",
+name:"Ad-Soyad",email:"E-posta",message:"Mesajınız",
+sendBtn:"Mesaj Gönder",
+footer:"© 2026 Luna Foto&Film | Tüm Hakları Saklıdır",
+success:"Mesajınız başarıyla gönderildi!"
+},
+en:{
+navHome:"Home",navServices:"Services",navGallery:"Gallery",navContact:"Contact",
+heroTitle:"Timeless Memories for Your Special Day",
+heroDesc:"We capture your wedding with emotion and elegance.",
+servicesTitle:"Our Services",
+servicesDesc:"Professional solutions for your wedding day.",
+service1Title:"Wedding Photography",
+service1Desc:"Natural and story-driven wedding photos.",
+service2Title:"Wedding Film",
+service2Desc:"Cinematic and emotional wedding films.",
+service3Title:"Save the Date",
+service3Desc:"Pre-wedding concept shoots.",
+galleryTitle:"Gallery",
+galleryDesc:"Selected moments from real weddings.",
+contactTitle:"Contact",
+contactDesc:"Reach out to reserve your date.",
+name:"Full Name",email:"Email",message:"Your Message",
+sendBtn:"Send Message",
+footer:"© 2026 Luna Foto&Film | All Rights Reserved",
+success:"Message sent successfully!"
+},
+de:{
+navHome:"Startseite",
+navServices:"Leistungen",
+navGallery:"Galerie",
+navContact:"Kontakt",
+heroTitle:"Zeitlose Erinnerungen an Ihren besonderen Tag",
+heroDesc:"Wir halten Ihre Hochzeit mit Gefühl und Eleganz fest.",
+servicesTitle:"Unsere Leistungen",
+servicesDesc:"Professionelle Lösungen für Ihren Hochzeitstag.",
+service1Title:"Hochzeitsfotografie",
+service1Desc:"Natürliche und erzählerische Hochzeitsfotos.",
+service2Title:"Hochzeitsfilm",
+service2Desc:"Kinematische und emotionale Hochzeitsfilme.",
+service3Title:"Save the Date",
+service3Desc:"Konzeptuelle Shootings vor der Hochzeit.",
+galleryTitle:"Galerie",
+galleryDesc:"Ausgewählte Momente aus echten Hochzeiten.",
+contactTitle:"Kontakt",
+contactDesc:"Kontaktieren Sie uns, um Ihren Termin zu reservieren.",
+name:"Vollständiger Name",
+email:"E-Mail",
+message:"Ihre Nachricht",
+sendBtn:"Nachricht senden",
+footer:"© 2026 Luna Foto&Film | Alle Rechte vorbehalten",
+success:"Ihre Nachricht wurde erfolgreich gesendet!"
+}
+
+
+};
+function setLang(lang){
+for(let key in text[lang]){
+ if(document.getElementById(key))document.getElementById(key).innerText=text[lang][key];
+}
+name.placeholder=text[lang].name;
+email.placeholder=text[lang].email;
+message.placeholder=text[lang].message;
+}
+setLang('tr');
+
+// Parallax scroll effect
+window.addEventListener('scroll', () => {
+  const heroBg = document.querySelector('.hero-bg');
+  if(!heroBg) return;
+  const scrollY = window.scrollY;
+  heroBg.style.transform = `translateY(${scrollY * 0.3}px)`;
+});
+</script>
+
+</body>
+</html>
